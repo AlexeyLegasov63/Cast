@@ -1,14 +1,17 @@
 [package]
 name = "alexeylegasov63/cast"
 description = "Library for reactive programming"
-version = "0.10.3"
+version = "0.10.32"
 license = "MIT"
 authors = ["alexeylegasov63"]
 registry = "https://github.com/UpliftGames/wally-index"
 realm = "shared"
 exclude = [
     "Ripple.luau", 
+    "Charm.luau", 
+    "Reflex.luau", 
 ]
 
 [dependencies]
 Ripple = "littensy/ripple@*"
+Charm = "littensy/charm@*"
