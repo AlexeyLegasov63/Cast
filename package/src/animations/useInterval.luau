@@ -24,15 +24,16 @@ local function useInterval<T>(
 ): types.Derived<T>
 	intervalOptions = intervalOptions or {} :: any
 
-	local frameTime: number
+	local interval: number
+
 	-- Whether to use a dynamic interval value or a static one
 	if type(intervalOptions.interval) == "function" then
 		local selector = intervalOptions.interval :: types.Derived<number>
-		cleanup(state.effect(selector, function(interval: number)
-			frameTime = interval
+		cleanup(state.effect(selector, function(intervalValue: number)
+			interval = intervalValue
 		end))
 	else
-		frameTime = 1 / (intervalOptions.interval :: number or DEFAULT_INTERVAL)
+		interval = intervalOptions.interval :: number or DEFAULT_INTERVAL
 	end
 
 	local accumulator = 0 -- Interval accumulator
@@ -47,14 +48,12 @@ local function useInterval<T>(
 		permaAccumulator += dt
 
 		-- Skip intervals
-		if accumulator < frameTime then
+		if accumulator < interval then
 			return
 		end
 
 		steps += 1
-
-		-- Reset accumulator
-		accumulator -= frameTime
+		accumulator = 0
 
 		setValue(function(old)
 			return callback(old, steps, permaAccumulator)

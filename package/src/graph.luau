@@ -30,11 +30,13 @@ end
 local function destroyNode(node: types.Node)
 	if node.cleanups then
 		cleaner.clear(node.cleanups)
+		table.clear(node.cleanups) -- Actually unnecessary, but just to be safe
 	end
 	if node.subs then
 		for _, sub in node.subs do
 			destroyNode(sub)
 		end
+		table.clear(node.subs)
 	end
 end
 
