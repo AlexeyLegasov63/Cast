@@ -1,4 +1,4 @@
-local Charm = require("../../Charm/src")
+local Charm = require("../../Charm")
 
 export type Atom<T = any> = (T | (T) -> T) -> T
 

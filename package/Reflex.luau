@@ -1,4 +1,4 @@
-local Reflex = require("../../Reflex/src")
+local Reflex = require("../../Reflex")
 
 export type Broadcaster = Reflex.Broadcaster
 export type BroadcastAction = Reflex.BroadcastAction

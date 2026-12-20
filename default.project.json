@@ -7,10 +7,10 @@
       "Packages": {
         "$className": "Folder",
         "Charm": {
-          "$path": "node_modules/@rbxts/charm"
+          "$path": "node_modules/@rbxts/charm/src"
         },
         "Reflex": {
-          "$path": "node_modules/@rbxts/reflex"
+          "$path": "node_modules/@rbxts/reflex/src"
         },
         "Ripple": {
           "$path": "node_modules/@rbxts/ripple"
