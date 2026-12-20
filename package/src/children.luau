@@ -11,21 +11,11 @@ local function isFactory(t: any)
 end
 
 -- Applies the given children factory to the given instance, destroying them when they change
-local function apply<K, V>(factory: types.ChildrenFactory<K, V>, ref: types.Ref<Instance>)
+local function apply<K, V>(factory: types.ChildrenFactory<K, V>, instance: Instance)
 	local weak = setmetatable({}, { __mode = "k" }) :: { [Instance]: boolean }
 
-	local lazy: types.Destroy
-
-	lazy = cleanup(state.observe(factory.value, function(value: V, key: K): types.Destroy?
-		local i = ref.v
-		if not i then
-			-- Instance was destroyed, stop observing
-			lazy()
-			return nil
-		end
-
+	cleanup(state.observe(factory.value, function(value: V, key: K): types.Destroy?
 		local child = factory.constructor(value, key)
-
 		-- Ignore nil
 		if child == nil then
 			return nil
@@ -38,7 +28,7 @@ local function apply<K, V>(factory: types.ChildrenFactory<K, V>, ref: types.Ref<
 
 		-- Ignore instances that are already parented somewhere :/
 		if not child.Parent then
-			child.Parent = i
+			child.Parent = instance
 		end
 
 		-- Let's track the instance without a strong reference

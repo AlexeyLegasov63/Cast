@@ -1,6 +1,3 @@
-local flags = require("./flags")
-local types = require("./types")
-
 -- Utility functions for error handling, assertions, and reference management
 local function printStackTrace(errorMessage: string, customMessage: string?)
 	if _G.__DEV__ then
@@ -24,19 +21,7 @@ local function validate(expr: boolean, message: string)
 	end
 end
 
--- Creates a reference object that can hold a value, with optional weak reference behavior
-local function ref<T>(value: T): types.Ref<T>
-	local r = { v = value }
-	if flags.weakRefPolicy then
-		setmetatable(r, {
-			__mode = "v",
-		})
-	end
-	return r
-end
-
 return {
 	try = try,
 	validate = validate,
-	ref = ref,
 }

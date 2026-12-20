@@ -4,13 +4,7 @@ local instances = require("./instances")
 local types = require("./types")
 local utility = require("./utility")
 
-local function applyProperty(ref: types.Ref<Instance>, property: types.PossibleProperty, value: any)
-	local instance = ref.v -- Get the current instance from the reference
-	if not instance then
-		warn("Instance reference is nil. Cannot apply property.")
-		return
-	end
-
+local function applyProperty(instance: Instance, property: types.PossibleProperty, value: any)
 	if not instances.isProperty(instance, property) then
 		warn(
 			`Instance of type {instance.ClassName} does not have property {property}, please check ensure that the property is valid and spelled correctly. Property was ignored.`
@@ -21,10 +15,10 @@ local function applyProperty(ref: types.Ref<Instance>, property: types.PossibleP
 			property == "Children",
 			"Children can only be applied to the 'Children' property of an instance."
 		)
-		children.apply(value, ref)
+		children.apply(value, instance)
 		return
 	elseif type(value) == "function" then
-		computed(ref, property, value)
+		computed(instance, property, value)
 		return
 	else
 		instances.setProperty(instance, property, value)
@@ -41,9 +35,19 @@ end
     @param properties A table of properties to apply to the instance
 ]=]
 local function hydrate(instance: Instance, properties: types.HydrationProperties)
-	local ref = utility.ref(instance)
+	if not instance then
+		warn("Instance reference is nil. Cannot apply property.")
+		return
+	end
+
 	for property, value in properties do
-		utility.try(applyProperty, `Failed to apply property {property} to instance of type`, ref, property, value)
+		utility.try(
+			applyProperty,
+			`Failed to apply property {property} to instance of type {instance.ClassName}`,
+			instance,
+			property,
+			value
+		)
 	end
 end
 

@@ -21,8 +21,6 @@ export type Derivable<T> = T | Derived<T>
 
 export type Setter<T> = (newValue: T | (T) -> T) -> ()
 
-export type Ref<T> = { v: T }
-
 export type InstanceAttribute = {
 	__attribute: string,
 }
