@@ -1,0 +1,15 @@
+local Ripple = require("../../Ripple/src")
+
+export type Animatable = Ripple.Animatable
+export type AnimatableType = Ripple.AnimatableType
+export type AnimatablePrimitive = Ripple.AnimatablePrimitive
+export type Easing = Ripple.Easing
+
+export type Motion<T = any> = Ripple.Motion<T>
+export type MotionOptions<T = any> = Ripple.MotionOptions<T>
+export type Spring<T = any> = Ripple.Spring<T>
+export type SpringOptions<T = any> = Ripple.SpringOptions<T>
+export type Tween<T = any> = Ripple.Tween<T>
+export type TweenOptions<T = any> = Ripple.TweenOptions<T>
+
+return Ripple

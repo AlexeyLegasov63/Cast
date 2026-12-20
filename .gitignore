@@ -1,0 +1,24 @@
+# Argon
+/sourcemap.json
+
+# Wally
+/Packages
+
+# Roblox-TS
+
+/node_modules
+/*.tsbuildinfo
+/package-lock.json
+/package.json
+/tsconfig.json
+
+# Artifacts
+/*.tgz
+/*.lock
+/*.rbxl
+/*.rbxlx
+/*.rbxm
+/*.rbxmx
+
+# Misc
+.DS_Store

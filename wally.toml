@@ -1,0 +1,22 @@
+[package]
+name = "alexeylegasov63/cast"
+description = "Library for reactive instance programming with Reflex"
+version = "0.10.0"
+license = "MIT"
+authors = ["alexeylegasov63"]
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+exclude = [
+    "**"
+]
+include = [
+    "package/src", 
+    "package/src/**", 
+    "package/default.project.json", 
+    "package/Charm.luau", 
+    "CHANGELOG", 
+    "wally.toml"
+]
+
+[dependencies]
+Ripple = "littensy/ripple@*"
